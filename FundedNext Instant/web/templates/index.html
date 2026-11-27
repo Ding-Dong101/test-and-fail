@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Trading Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --panel-bg: rgba(30, 41, 59, 0.7);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #3b82f6;
+            --success: #10b981;
+            --danger: #ef4444;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+        body {
+            margin: 0;
+            padding: 2rem;
+            font-family: 'Outfit', sans-serif;
+            background: radial-gradient(circle at top right, #1e1b4b, var(--bg-color));
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+        .glass-panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .glass-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+        .glass-panel h2 {
+            margin-top: 0;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        th {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 99px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .badge.buy { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+        .badge.sell { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+        .badge.ai { background: rgba(59, 130, 246, 0.2); color: var(--accent); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>AI Trading Command Center</h1>
+            <div style="color: var(--text-secondary);">Live Dashboard</div>
+        </div>
+
+        <div class="grid" id="stats-grid">
+            <div class="glass-panel">
+                <h2>Account Balance</h2>
+                <div class="stat-value" id="balance">$0.00</div>
+            </div>
+            <div class="glass-panel">
+                <h2>Current Equity</h2>
+                <div class="stat-value" id="equity">$0.00</div>
+            </div>
+            <div class="glass-panel">
+                <h2>Free Margin</h2>
+                <div class="stat-value" id="margin">$0.00</div>
+            </div>
+        </div>
+
+        <div class="grid" style="margin-top: 2rem;">
+            <div class="glass-panel">
+                <h2>Recent Trades</h2>
+                <table>
+                    <thead><tr><th>Action</th><th>Entry</th><th>Status</th></tr></thead>
+                    <tbody id="trades-body"></tbody>
+                </table>
+            </div>
+            <div class="glass-panel">
+                <h2>AI Activity Log</h2>
+                <table>
+                    <thead><tr><th>Event</th><th>Details</th></tr></thead>
+                    <tbody id="ai-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function fetchStats() {
+            try {
+                const res = await fetch('/api/stats');
+                const data = await res.json();
+                
+                if(data.stats.length > 0) {
+                    const latest = data.stats[0];
+                    document.getElementById('balance').innerText = '$' + latest.balance.toFixed(2);
+                    document.getElementById('equity').innerText = '$' + latest.equity.toFixed(2);
+                    document.getElementById('margin').innerText = '$' + latest.free_margin.toFixed(2);
+                }
+
+                const tradesBody = document.getElementById('trades-body');
+                tradesBody.innerHTML = '';
+                data.trades.forEach(t => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><span class="badge ${t.action.toLowerCase()}">${t.action}</span></td>
+                        <td>${t.entry_price.toFixed(2)}</td>
+                        <td>${t.status}</td>
+                    `;
+                    tradesBody.appendChild(tr);
+                });
+
+                const aiBody = document.getElementById('ai-body');
+                aiBody.innerHTML = '';
+                data.ai_logs.forEach(l => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><span class="badge ai">${l.event_type}</span></td>
+                        <td>${l.details}</td>
+                    `;
+                    aiBody.appendChild(tr);
+                });
+
+            } catch (err) {
+                console.error("Failed to fetch stats", err);
+            }
+        }
+
+        setInterval(fetchStats, 5000);
+        fetchStats();
+    </script>
+</body>
+</html>

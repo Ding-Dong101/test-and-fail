@@ -1,0 +1,15 @@
+{
+  "daily_trades": 0,
+  "daily_pnl": 0.0,
+  "daily_loss": 0.0,
+  "weekly_pnl": 0.0,
+  "weekly_loss": 0.0,
+  "last_trade_day": "2026-09-27",
+  "last_trade_week": 39,
+  "highest_equity": 2086.81,
+  "total_profit": 0.0,
+  "best_day_profit": 0.0,
+  "last_order_timestamp": 1790270450.827159,
+  "last_trade_timestamp": 0.0,
+  "symbol_locks": {}
+}

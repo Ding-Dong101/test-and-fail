@@ -1,0 +1,24 @@
+2026-09-11 22:02:02,373 [INFO] ======================================================================
+2026-09-11 22:02:02,374 [INFO] FUNDEDNEXT RECONCILED SCALPER EA v3.0
+2026-09-11 22:02:02,374 [INFO] RECLASSIFIED ACCOUNT — MAX 1% CUMULATIVE RISK
+2026-09-11 22:02:02,374 [INFO] ======================================================================
+2026-09-11 22:02:02,375 [INFO] Single instance lock acquired: fundednext_ea_v3.lock (PID: 8080)
+2026-09-11 22:02:08,276 [INFO] Account: 12056263 | Balance: $2084.91 | Equity: $2084.91
+2026-09-11 22:02:08,277 [INFO] 1% RISK CAP = $20.85 maximum total risk
+2026-09-11 22:02:08,279 [INFO]   XAUUSD: point=0.01, tick_value=$1.0000, $ per point(0.01lot)=$0.0100, spread=130pts
+2026-09-11 22:02:08,280 [INFO]   BTCUSD: point=0.01, tick_value=$0.0100, $ per point(0.01lot)=$0.0001, spread=2365pts
+2026-09-11 22:02:08,280 [INFO]   EURUSD: point=1e-05, tick_value=$1.0000, $ per point(0.01lot)=$0.0100, spread=12pts
+2026-09-11 22:02:08,280 [INFO]   USDJPY: point=0.001, tick_value=$0.6506, $ per point(0.01lot)=$0.0065, spread=8pts
+2026-09-11 22:02:08,281 [INFO] ======================================================================
+2026-09-11 22:02:08,281 [INFO] SAFETY SYSTEMS ACTIVE:
+2026-09-11 22:02:08,281 [INFO]   - Max positions: 1
+2026-09-11 22:02:08,281 [INFO]   - Cumulative risk cap: 1.0% of equity
+2026-09-11 22:02:08,281 [INFO]   - Anti-spam cooldown: 5.0s
+2026-09-11 22:02:08,281 [INFO]   - Inter-trade cooldown: 60.0s
+2026-09-11 22:02:08,282 [INFO]   - Symbol lock after close: 300.0s
+2026-09-11 22:02:08,282 [INFO] ======================================================================
+2026-09-11 22:02:08,282 [INFO] Initialization complete. EA ready.
+2026-09-11 22:02:08,282 [INFO] EA running. Press Ctrl+C to stop.
+2026-09-11 22:02:08,282 [INFO] New day: resetting daily counters
+2026-09-11 22:02:08,284 [INFO] New week: resetting weekly counters
+2026-09-12 09:26:05,777 [INFO] New day: resetting daily counters

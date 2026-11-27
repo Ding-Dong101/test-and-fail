@@ -1,0 +1,70 @@
+{
+  "_comment": "FundedNext Instant (Stellar Instant) EA configuration. Review every value before running live.",
+
+  "connection": {
+    "magic_number": 240901,
+    "path": "",
+    "login": 0,
+    "password": "",
+    "server": ""
+  },
+
+  "trading": {
+    "symbol": "XAUUSDm",
+    "lot_size": 0.01,
+    "timeframe_trend": "M5",
+    "timeframe_entry": "M1",
+    "tp_low_usd": 5.0,
+    "tp_high_usd": 10.0,
+    "max_open_positions": 3,
+    "max_trades_per_day": 999999,
+    "max_spread_points": 60,
+    "trade_deviation_points": 30,
+    "order_comment": "FN_InstantEA"
+  },
+
+  "strategy": {
+    "ema_fast_entry": 9,
+    "ema_slow_entry": 21,
+    "ema_fast_trend": 20,
+    "ema_slow_trend": 50,
+    "rsi_period": 14,
+    "rsi_buy_floor": 45,
+    "rsi_buy_ceiling": 68,
+    "rsi_sell_floor": 32,
+    "rsi_sell_ceiling": 55,
+    "atr_period": 14,
+    "atr_lookback_avg": 50,
+    "atr_high_vol_multiplier": 1.15,
+    "sl_atr_multiplier": 1.2,
+    "min_sl_points": 100
+  },
+
+  "risk_management": {
+    "risk_per_trade_percent": 0.5,
+    "max_risk_per_trade_usd": 15.0,
+    "daily_loss_limit_percent": 3.0,
+    "daily_loss_hard_stop_percent": 4.5,
+    "max_overall_drawdown_percent": 6.0,
+    "use_breakeven": false,
+    "breakeven_trigger_usd": 3.0,
+    "breakeven_buffer_points": 10,
+    "close_all_before_weekend": true,
+    "weekend_close_day": 4,
+    "weekend_close_hour_server": 20,
+    "no_trade_minutes_after_open": 3,
+    "avoid_news_window": false
+  },
+
+  "session": {
+    "trading_start_hour_server": 7,
+    "trading_end_hour_server": 20,
+    "timezone_note": "Hours are in the MT5 SERVER timezone shown in your terminal, not local time."
+  },
+
+  "runtime": {
+    "poll_seconds": 5,
+    "log_file": "fundednext_ea.log",
+    "dry_run": false
+  }
+}
